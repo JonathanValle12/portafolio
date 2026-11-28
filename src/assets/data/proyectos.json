@@ -1,5 +1,13 @@
 [
     {
+        "titulo_key": "apiExplorer_title", 
+        "imagen": "assets/img/proyectos/api_explorer.webp",
+        "descripcion_key": "apiExplorer_description",
+        "github": "https://github.com/JonathanValle12/api-explorer",
+        "web_site": "https://api-explorer-plum-rho.vercel.app/",
+        "tecnologias": ["NextJS", "TypeScript", "Tailwind"]
+    },
+    {
         "titulo_key": "evaluadorTecnico_title",
         "imagen": "assets/img/proyectos/Evaluador_tecnico.webp",
         "descripcion_key": "evaluadorTecnico_description",
@@ -16,36 +24,27 @@
         "tecnologias": ["Angular", "Tailwind"]
     },
     {
-        "titulo_key": "clon_spotify_title",
+        "titulo_key": "clonSpotify_title",
         "imagen": "assets/img/proyectos/clonSpotify.webp",
-        "descripcion_key": "spotify_description",
+        "descripcion_key": "clonSpotify_description",
         "github": "https://github.com/JonathanValle12/clon_spotify.git",
         "web_site": "https://clon-spotify-alpha.vercel.app/",
         "tecnologias": ["React", "Css"]
     },
     {
-        "titulo_key": "CRIPTOclave_title",
+        "titulo_key": "criptoClave_title",
         "imagen": "assets/img/proyectos/CRIPTOclave.webp",
-        "descripcion_key": "CRIPTOclave_description",
+        "descripcion_key": "criptoClave_description",
         "github": "https://github.com/JonathanValle12/generador-clave.git",
         "web_site": "https://generador-clave.vercel.app/",
         "tecnologias": ["React", "Tailwind"]
     },
     {
-        "titulo_key": "js_game_title",
+        "titulo_key": "jsGames_title",
         "imagen": "assets/img/proyectos/JSGames.webp",
         "descripcion_key": "jsGame_description",
         "github": "https://github.com/JonathanValle12/JSGames",
         "web_site": "https://js-games-one.vercel.app/",
         "tecnologias": ["Astro", "Tailwind"]
-    },
-        {
-        "titulo_key": "redSocial_title",
-        "imagen": "assets/img/proyectos/redSocial.png",
-        "descripcion_key": "redSocial_description",
-        "estado": "En construccion",
-        "github": "#",
-        "web_site": "#",
-        "tecnologias": ["React Native", "NodeJS", "MongoDB", "Css"]
     }
 ]
