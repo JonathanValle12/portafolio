@@ -2,3 +2,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Tipografía base (la que antes aplicaba Angular Material con .mat-typography) */
+.typography {
+  font: 400 14px/20px Roboto, sans-serif;
+  letter-spacing: .0178571429em;
+}
+.typography h1 {
+  font: 400 24px/32px Roboto, sans-serif;
+  letter-spacing: normal;
+  margin: 0 0 16px;
+}
+.typography h2 {
+  font: 500 20px/32px Roboto, sans-serif;
+  letter-spacing: .0125em;
+  margin: 0 0 16px;
+}
+.typography h3 {
+  font: 400 16px/28px Roboto, sans-serif;
+  letter-spacing: .009375em;
+  margin: 0 0 16px;
+}
+.typography h4 {
+  font: 400 16px/24px Roboto, sans-serif;
+  letter-spacing: .03125em;
+  margin: 0 0 16px;
+}
+.typography p {
+  margin: 0 0 12px;
+}
