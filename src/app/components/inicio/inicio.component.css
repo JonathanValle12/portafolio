@@ -55,6 +55,17 @@ html {
 .presentacion .descripcion {
     padding-left: 30px;
 }
+
+/* Ancho fijo para que el texto y la foto no se desplacen al cambiar de idioma */
+@media screen and (min-width: 1156px) {
+    .presentacion .descripcion {
+        flex: 0 1 750px;
+    }
+    /* Siempre el alto de dos líneas, ocupe una o dos según el idioma */
+    .presentacion .descripcion p {
+        min-height: 60px;
+    }
+}
 .presentacion .descripcion svg {
     position: absolute;
     bottom: -10px;
@@ -178,7 +189,7 @@ html {
     position: relative;
     width: 470px;
     height: 470px;
-    background: url("/assets/img/portada-default.png") center center / cover no-repeat;
+    background: url("/assets/img/portada.webp") center center / cover no-repeat;
 }
 .presentacion .contenedor-imagen .box .developerNameTag {
     position: absolute;

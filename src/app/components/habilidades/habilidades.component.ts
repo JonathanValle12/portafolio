@@ -1,31 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { TranslationService } from '../../services/traductor.service';
-import { HabilidadesService } from '../../services/habilidades.service';
 import { CommonModule } from '@angular/common';
+import { HabilidadesService } from '../../services/habilidades.service';
+import { Habilidad } from '../../models/habilidad';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-habilidades',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './habilidades.component.html',
   styleUrl: './habilidades.component.css'
 })
 export class HabilidadesComponent implements OnInit {
+  habilidades: Habilidad[] = [];
 
-  public habilidades: any[] = [];
-
-  constructor(
-    public _translationService: TranslationService,
-    private _habilidadesService: HabilidadesService) {}
+  constructor(private habilidadesService: HabilidadesService) {}
 
   ngOnInit(): void {
-    this._habilidadesService.getHabilidades().subscribe((habilidades) => {
+    this.habilidadesService.getHabilidades().subscribe((habilidades) => {
       this.habilidades = habilidades;
-    })
-  }
-
-
-  getTranslation(key: string): string {
-    return this._translationService.getTranslation(key);
+    });
   }
 }

@@ -91,6 +91,10 @@
     font-family: "Montserrat", monospace;
     font-size: 13px;
 }
+/* Siempre el alto de tres líneas, para que la tarjeta no cambie de alto con el idioma */
+.proyectos .contenedor-info > p {
+    min-height: 60px;
+}
 .proyectos .card-section .botones {
     display: flex;
     gap: 15px;
@@ -112,6 +116,16 @@
 }
 .proyectos .card-section .botones a > i {
     margin-right: 14px;
+}
+/* Icono y texto en un bloque de ancho fijo, para que no se muevan al cambiar de idioma */
+.proyectos .card-section .botones a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.proyectos .card-section .botones .label {
+    min-width: 80px;
+    text-align: left;
 }
 .proyectos .card-section .botones a:nth-child(2) {
     background-color: transparent !important;
@@ -149,6 +163,7 @@
 
 .contenedor-ver-proyectos {
     text-align: center;
+    padding-bottom: 40px;
 }
 .ver-proyectos {
   display: inline-block;
@@ -157,8 +172,11 @@
   font-size: 15px;
   cursor: pointer;
   text-decoration: none;
-  margin-bottom: 40px;
   margin-top: 60px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 .proyectos .ver-proyectos:hover {
     text-decoration: underline;

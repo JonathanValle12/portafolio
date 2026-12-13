@@ -1,31 +1,42 @@
-import { Component, OnInit } from '@angular/core';
-import { TranslationService } from '../../services/traductor.service';
-import { ProyectosService } from '../../services/proyectos.service';
-import { HttpClientModule } from '@angular/common/http'; // Importa HttpClientModule aquí
+import { Component, ElementRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ProyectosService } from '../../services/proyectos.service';
+import { Proyecto } from '../../models/proyecto';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-proyectos',
   standalone: true,
-  imports: [CommonModule], // Importa HttpClientModule aquí
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './proyectos.component.html',
   styleUrl: './proyectos.component.css'
 })
 export class ProyectosComponent implements OnInit {
+  proyectos: Proyecto[] = [];
+  expandido = false;
+  readonly visiblesInicio = 6;
 
-  public proyectos: any[] = [];
+  constructor(private proyectosService: ProyectosService, private host: ElementRef<HTMLElement>) {}
 
-  constructor(
-    public _translationService: TranslationService,
-    public _proyectosService: ProyectosService
-    ) {}
+  get proyectosVisibles(): Proyecto[] {
+    return this.expandido ? this.proyectos : this.proyectos.slice(0, this.visiblesInicio);
+  }
+
+  get hayMas(): boolean {
+    return this.proyectos.length > this.visiblesInicio;
+  }
+
+  toggleProyectos(): void {
+    this.expandido = !this.expandido;
+    // Al ocultarlos, vuelve al inicio de la sección para no quedarse abajo
+    if (!this.expandido) {
+      this.host.nativeElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
 
   ngOnInit(): void {
-    this._proyectosService.getProyectos().subscribe((proyectos) => {
+    this.proyectosService.getProyectos().subscribe((proyectos) => {
       this.proyectos = proyectos;
-    })
-  }
-  getTranslation(key: string): string {
-    return this._translationService.getTranslation(key);
+    });
   }
 }

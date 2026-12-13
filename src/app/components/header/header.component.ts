@@ -1,86 +1,79 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { ThemeService } from '../../services/theme.service';
-import { TranslationService } from '../../services/traductor.service';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ThemeService } from '../../services/theme.service';
+import { TranslationService } from '../../services/translation.service';
+import { Language } from '../../i18n/translations';
+import { TranslatePipe } from '../../pipes/translate.pipe';
+
+const SECTIONS = ['inicio', 'sobre-mi', 'proyectos', 'habilidades', 'contacto'];
+const HEADER_OFFSET = 80;
+const ACTIVE_MARGIN = 150;
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  showMenu = false;
+  activeSection = 'inicio';
 
-  showMenu: boolean = false;
-  selectedLanguage: string = 'es';
-  activeSection: string = 'inicio';
+  constructor(private themeService: ThemeService, private translationService: TranslationService) {}
 
-  constructor(private themeService: ThemeService, public translationService: TranslationService) {
-    this.translationService.setLanguage('es');
-   }
+  get selectedLanguage(): Language {
+    return this.translationService.language;
+  }
 
-   @HostListener('window:scroll', [])
-   onWindowsScroll(): void {
-    this.setActiveSection();
-   }
+  get isLightTheme(): boolean {
+    return this.themeService.theme === 'light';
+  }
 
-   setActiveSection(): void {
-    const sections = ['inicio', 'sobre-mi', 'proyectos', 'habilidades', 'contacto'];
-    const scrollPosition = window.pageYOffset;
+  // Marca en el menú la sección que se está viendo
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    const scrollPosition = window.scrollY;
 
-    if (scrollPosition < 150) { 
+    // Al llegar al final de la página se marca la última sección
+    if (window.innerHeight + scrollPosition >= document.documentElement.scrollHeight - 2) {
+      this.activeSection = SECTIONS[SECTIONS.length - 1];
+      return;
+    }
+
+    if (scrollPosition < ACTIVE_MARGIN) {
       this.activeSection = 'inicio';
-    } else {
-      sections.forEach((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const sectionTop = element.offsetTop;
-          const sectionBottom = sectionTop + element.offsetHeight;
-
-          if (scrollPosition >= sectionTop - 150 && scrollPosition < sectionBottom - 150) {
-            this.activeSection = section;
-          }
-        }
-      });
+      return;
     }
-}
 
-scrollToSection(section: string): void {
-  const element = document.getElementById(section);
-  
-  if (element) {
-    window.scrollTo({
-      top: element.offsetTop - 80,
-      behavior: 'smooth'
-    });
-
-    this.activeSection = section;
-  }
-}
-
-  toggleTheme() {
-    const currentTheme = this.themeService.getCurrentTheme();
-    // Cambiar al tema oscuro
-    if (currentTheme === 'dark') {
-      this.themeService.setTheme('light');
-    } else {
-      this.themeService.setTheme('dark');
+    for (const section of SECTIONS) {
+      const element = document.getElementById(section);
+      if (!element) continue;
+      const top = element.offsetTop - ACTIVE_MARGIN;
+      if (scrollPosition >= top && scrollPosition < top + element.offsetHeight) {
+        this.activeSection = section;
+      }
     }
   }
-  isLightTheme(): boolean {
-    return this.themeService.getCurrentTheme() === 'light';
+
+  scrollToSection(section: string): void {
+    const element = document.getElementById(section);
+    if (!element) return;
+
+    // La sección se marca sola al llegar, siguiendo el scroll
+    window.scrollTo({ top: element.offsetTop - HEADER_OFFSET, behavior: 'smooth' });
+    this.showMenu = false;
   }
-  changeLanguage(language: string): void {
-    //const language = event.target.value;
-    this.selectedLanguage = language;
+
+  toggleTheme(): void {
+    this.themeService.toggle();
+  }
+
+  changeLanguage(language: Language): void {
     this.translationService.setLanguage(language);
   }
-  getTranslation(key: string): string {
-    return this.translationService.getTranslation(key);
-  }
 
-  toggleMenu(): any {
+  toggleMenu(): void {
     this.showMenu = !this.showMenu;
   }
 }

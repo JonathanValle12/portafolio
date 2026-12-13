@@ -1,66 +1,75 @@
 <div class="contacto">
     <div class="line-separador"></div>
-    <h2 class="titulo_proyectos">{{ getTranslation('contact')}}</h2>
-    <p class="desc-proyectos">{{ getTranslation('contactSubtitle') }}</p>
+    <h2 class="titulo_proyectos">{{ 'contact' | translate }}</h2>
+    <p class="desc-proyectos">{{ 'contactSubtitle' | translate }}</p>
     <div class="contenedor">
         <div class="informacion">
-            <h2>{{ getTranslation('contactHeader') }}</h2>
-            <p>{{ getTranslation('contactParagraph') }}</p>
-            <div class="correo">
-                <i class="bi bi-envelope"></i>
-                <p class="text-info">jonathin_2002&#64;outlook.es</p>
+            <div>
+                <h2>{{ 'contactHeader' | translate }}</h2>
+                <p>{{ 'contactParagraph' | translate }}</p>
             </div>
-            <div class="localizacion">
-                <i class="bi bi-geo-alt"></i>
-                <p class="text-info">{{ getTranslation('contactLocation') }}</p>
+            <div class="decoracion" aria-hidden="true">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+                    <path d="M0 150 C 90 150, 110 70, 200 85 S 320 45, 395 22" />
+                </svg>
+                <i class="bi bi-send"></i>
             </div>
-            <div class="redes">
-                <i class="bi bi-github"></i>
-                <i class="bi bi-linkedin"></i>
-                <i class="bi bi-twitter"></i>
+            <div class="datos">
+                <a class="correo" href="mailto:jonathin_2002&#64;outlook.es">
+                    <i class="bi bi-envelope"></i>
+                    <p class="text-info">jonathin_2002&#64;outlook.es</p>
+                </a>
+                <div class="localizacion">
+                    <i class="bi bi-geo-alt"></i>
+                    <p class="text-info">{{ 'contactLocation' | translate }}</p>
+                </div>
+                <div class="redes">
+                    <a href="https://github.com/JonathanValle12" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/jonathan-valle-958118211/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
             </div>
         </div>
         <form [formGroup]="contactForm" (ngSubmit)="submitForm()" action="" id="contactForm">
             <div class="label-text">
-                <label>{{ getTranslation('textLabelName')}}</label>
+                <label>{{ 'textLabelName' | translate }}</label>
                 <div *ngIf="contactForm.get('nombre')?.invalid && (contactForm.get('nombre')?.dirty || contactForm.get('nombre')?.touched)"
                     class="error-message">
                     <i class="bi bi-exclamation-circle"></i>
-                    <span *ngIf="contactForm.get('nombre')?.errors?.['required']">{{ getTranslation('errorMessageRequired')}}</span>
-                    <span *ngIf="contactForm.get('nombre')?.errors?.['minlength']">{{ getTranslation('errorMessageMinLength')}}</span>
-                    <span *ngIf="contactForm.get('nombre')?.errors?.['maxlength']">{{ getTranslation('errorMessageMaxLength')}}</span>
+                    <span *ngIf="contactForm.get('nombre')?.errors?.['required']">{{ 'errorMessageRequired' | translate }}</span>
+                    <span *ngIf="contactForm.get('nombre')?.errors?.['minlength']">{{ 'errorMessageMinLength' | translate }}</span>
+                    <span *ngIf="contactForm.get('nombre')?.errors?.['maxlength']">{{ 'errorMessageMaxLength' | translate }}</span>
                 </div>
             </div>
             <input formControlName="nombre" type="text" name="name"
-                placeholder="{{ getTranslation('textPlaceHolderName')}}" />
-    
-                <div class="label-text">
-                    <label>{{ getTranslation('textLabelEmail')}}</label>
-                    <div *ngIf="contactForm.get('email')?.invalid && (contactForm.get('email')?.dirty || contactForm.get('email')?.touched)"
-                        class="error-message">
-                        <i class="bi bi-exclamation-circle"></i>
-                        <span *ngIf="contactForm.get('email')?.errors?.['required']">{{ getTranslation('errorMessageRequired')}}</span>
-                        <span *ngIf="contactForm.get('email')?.errors?.['pattern']">{{ getTranslation('errorMessageEmailFormat')}}</span>
-                    </div>
+                placeholder="{{ 'textPlaceHolderName' | translate }}" />
+
+            <div class="label-text">
+                <label>{{ 'textLabelEmail' | translate }}</label>
+                <div *ngIf="contactForm.get('email')?.invalid && (contactForm.get('email')?.dirty || contactForm.get('email')?.touched)"
+                    class="error-message">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <span *ngIf="contactForm.get('email')?.errors?.['required']">{{ 'errorMessageRequired' | translate }}</span>
+                    <span *ngIf="contactForm.get('email')?.errors?.['pattern']">{{ 'errorMessageEmailFormat' | translate }}</span>
                 </div>
+            </div>
             <input formControlName="email" type="text" name="email"
-                placeholder="{{ getTranslation('textPlaceHolderEmail')}}" />
-    
-                <div class="label-text">
-                    <label>{{ getTranslation('textLabelMessage')}}</label>
-                    <div *ngIf="contactForm.get('message')?.invalid && (contactForm.get('message')?.dirty || contactForm.get('message')?.touched)"
-                        class="error-message">
-                        <i class="bi bi-exclamation-circle"></i>
-                        <span *ngIf="contactForm.get('message')?.errors?.['required']">{{ getTranslation('errorMessageRequired')}}</span>
-                        <span *ngIf="contactForm.get('message')?.errors?.['minlength']">{{ getTranslation('errorMessageMinLength')}}</span>
-                        <span *ngIf="contactForm.get('message')?.errors?.['maxlength']">{{ getTranslation('errorMessageMaxLength2')}}</span>
-                    </div>
+                placeholder="{{ 'textPlaceHolderEmail' | translate }}" />
+
+            <div class="label-text">
+                <label>{{ 'textLabelMessage' | translate }}</label>
+                <div *ngIf="contactForm.get('message')?.invalid && (contactForm.get('message')?.dirty || contactForm.get('message')?.touched)"
+                    class="error-message">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <span *ngIf="contactForm.get('message')?.errors?.['required']">{{ 'errorMessageRequired' | translate }}</span>
+                    <span *ngIf="contactForm.get('message')?.errors?.['minlength']">{{ 'errorMessageMinLength' | translate }}</span>
+                    <span *ngIf="contactForm.get('message')?.errors?.['maxlength']">{{ 'errorMessageMaxLength2' | translate }}</span>
                 </div>
+            </div>
             <textarea formControlName="message" name="message"
-                placeholder="{{ getTranslation('textPlaceHolderMessage')}}"></textarea>
-    
+                placeholder="{{ 'textPlaceHolderMessage' | translate }}"></textarea>
+
             <button type="submit" class="btn-enviar" [disabled]="!contactForm.valid" aria-label="Enviar formulario">
-                {{ getTranslation('buttonTextEnviarForm')}}
+                {{ 'buttonTextEnviarForm' | translate }}
             </button>
         </form>
     </div>

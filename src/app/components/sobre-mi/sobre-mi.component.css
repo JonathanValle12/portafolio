@@ -332,6 +332,8 @@
     display: flex;
     align-items: center;
     gap: 15px;
+    /* Ancho fijo para que no se desplacen al cambiar de idioma */
+    min-width: 240px;
 }
 .sobre-mi .bio-container .boxExp i {
     font-size: 20px;

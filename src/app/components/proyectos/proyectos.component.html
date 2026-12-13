@@ -1,27 +1,27 @@
 <div class="proyectos">
     <div class="line-separador"></div>
-    <h2 class="titulo_proyectos">{{ getTranslation('projects')}}</h2>
-    <p class="desc-proyectos">{{ getTranslation('selectProjectTitle') }}</p>
+    <h2 class="titulo_proyectos">{{ 'projects' | translate }}</h2>
+    <p class="desc-proyectos">{{ 'selectProjectTitle' | translate }}</p>
     <section class="card-section">
 
-        <ng-container *ngFor="let proyecto of proyectos">
+        <ng-container *ngFor="let proyecto of proyectosVisibles">
             <article class="card01">
-                <img [src]="proyecto.imagen" [alt]="getTranslation(proyecto.titulo)"/>
+                <img [src]="proyecto.imagen" [alt]="proyecto.titulo_key | translate"/>
                 <div class="contenedor-info">
                     <div class="etiquetas-lenguajes">
                         <p *ngFor="let tecnologia of proyecto.tecnologias">{{ tecnologia }}</p>
                     </div>
-                    <h2>{{ getTranslation(proyecto.titulo_key)}}</h2>
-                    <p>{{ getTranslation(proyecto.descripcion_key)}}</p>
+                    <h2>{{ proyecto.titulo_key | translate }}</h2>
+                    <p>{{ proyecto.descripcion_key | translate }}</p>
                     <div class="botones">
-                        <a *ngIf="!proyecto.estado" href="{{proyecto.web_site}}" target="_blank"><i
-                                class="bi bi-box-arrow-up-right"></i>{{ getTranslation('buttonWeb')}}</a>
-                        <a *ngIf="!proyecto.estado" href="{{proyecto.github}}" target="_blank"><i
-                                class="bi bi-github"></i>{{ getTranslation('buttonGitHub')}}</a>
+                        <a *ngIf="!proyecto.estado" [href]="proyecto.web_site" target="_blank" rel="noopener noreferrer"><i
+                                class="bi bi-box-arrow-up-right"></i><span class="label">{{ 'buttonWeb' | translate }}</span></a>
+                        <a *ngIf="!proyecto.estado" [href]="proyecto.github" target="_blank" rel="noopener noreferrer"><i
+                                class="bi bi-github"></i><span class="label">{{ 'buttonGitHub' | translate }}</span></a>
                         <a *ngIf="proyecto.estado" class="disabled-link"><i
-                                class="bi bi-box-arrow-up-right"></i>{{ getTranslation('buttonWeb')}}</a>
+                                class="bi bi-box-arrow-up-right"></i><span class="label">{{ 'buttonWeb' | translate }}</span></a>
                         <a *ngIf="proyecto.estado" class="disabled-link"><i
-                                class="bi bi-github"></i>{{ getTranslation('buttonGitHub')}}</a>
+                                class="bi bi-github"></i><span class="label">{{ 'buttonGitHub' | translate }}</span></a>
                     </div>
                 </div>
                 <div *ngIf="proyecto.estado" class="estado-title">
@@ -32,6 +32,9 @@
     </section>
     
     <div class="contenedor-ver-proyectos">
-        <a class="ver-proyectos">{{ getTranslation('moreButtonProject') }} <i class="bi bi-arrow-right"></i></a>
+        <button *ngIf="hayMas" type="button" class="ver-proyectos" (click)="toggleProyectos()">
+            {{ (expandido ? 'lessButtonProject' : 'moreButtonProject') | translate }}
+            <i class="bi" [class.bi-chevron-down]="!expandido" [class.bi-chevron-up]="expandido"></i>
+        </button>
     </div>
 </div>
