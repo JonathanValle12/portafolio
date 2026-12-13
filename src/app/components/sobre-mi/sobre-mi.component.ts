@@ -1,19 +1,11 @@
 import { Component } from '@angular/core';
-import { TranslationService } from '../../services/traductor.service';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-sobre-mi',
   standalone: true,
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './sobre-mi.component.html',
   styleUrl: './sobre-mi.component.css'
 })
-export class SobreMiComponent {
-
-  constructor(public translationService: TranslationService) {}
-
-  getTranslation(key: string): string {
-    return this.translationService.getTranslation(key);
-  }
-
-}
+export class SobreMiComponent {}
