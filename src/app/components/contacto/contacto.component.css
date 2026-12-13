@@ -7,9 +7,7 @@
     width: 80px;
     height: 4px;
     background-color: #FF6B35;
-    margin-bottom: 15px;
-    margin: 0px auto;
-    margin-bottom: 20px;
+    margin: 0 auto 20px;
 }
 .contacto .titulo_proyectos {
     font-size: 2.2rem;
@@ -31,6 +29,8 @@
     display: flex;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
 }
+
+/* Panel naranja */
 .contacto .contenedor .informacion {
     background-color: var(--contact-background-container);
     width: 50%;
@@ -38,25 +38,70 @@
     padding: 50px 30px;
     border-top-left-radius: 15px;
     border-bottom-left-radius: 15px;
+    font-family: "Montserrat", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+}
+.contacto .informacion .decoracion {
+    position: relative;
+    flex: 1;
+    min-height: 100px;
+    max-height: 200px;
+}
+.contacto .informacion .decoracion svg {
+    position: absolute;
+    inset: 15px 50px 10px 0;
+    width: calc(100% - 50px);
+    height: calc(100% - 25px);
+    overflow: visible;
+}
+.contacto .informacion .decoracion path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 2;
+    stroke-dasharray: 6 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.contacto .informacion .decoracion i {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 48px;
+    color: rgba(255, 255, 255, 0.85);
+    transform: rotate(-8deg);
+}
+.contacto .informacion .datos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
 .contacto .informacion h2 {
     font-size: 30px;
     font-weight: bold;
+    margin-bottom: 15px;
 }
-.contacto .informacion p{
+.contacto .informacion p {
+    margin: 0;
     line-height: 28px;
     font-size: 18px;
     color: var(--contact-sub-text-color);
 }
-
 .contacto .informacion .correo,
 .contacto .informacion .localizacion {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin: 30px 0;
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
 }
-.contacto .informacion i{
+.contacto .informacion i {
     background-color: #FF9A6C;
     border-radius: 50%;
     width: 42px;
@@ -64,32 +109,47 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
     font-size: 22px;
     color: var(--contact-text-color);
-}
-.contacto .informacion p {
-    margin: 0;
+    transition: background-color .25s, color .25s, transform .25s, box-shadow .25s;
 }
 .contacto .informacion .text-info {
     color: var(--contact-text-color) !important;
     font-weight: bold;
-    font-size: 15px;    
+    font-size: 15px;
+}
+.contacto .informacion .correo .text-info {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    transition: background-size .3s;
+}
+.contacto .informacion .correo:hover i {
+    background-color: #fff;
+    color: var(--contact-background-container);
+    transform: scale(1.1);
+}
+.contacto .informacion .correo:hover .text-info {
+    background-size: 100% 2px;
 }
 .contacto .informacion .redes {
     display: inline-flex;
     gap: 15px;
 }
+.contacto .informacion .redes a {
+    color: inherit;
+    text-decoration: none;
+}
+.contacto .informacion .redes a:hover i {
+    background-color: #fff;
+    color: var(--contact-background-container);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Formulario */
 .contacto form {
     width: 50%;
     margin: 35px 35px 0 35px;
-    padding:0px 0px 0px 10px;
-}
-.error-message {
-    color: #dc3545;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
+    padding: 0 0 0 10px;
 }
 .label-text {
     display: flex;
@@ -97,11 +157,16 @@
     align-items: center;
     margin-top: 20px;
 }
+.error-message {
+    color: #dc3545;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+}
 .error-message i {
     margin-right: 0.5rem;
     font-size: 1rem;
 }
-
 input.ng-invalid,
 textarea.ng-invalid {
     border-color: #dc3545;
@@ -113,7 +178,7 @@ textarea.ng-invalid {
     font-weight: bold;
 }
 .contacto input[type="text"],
-.contacto textarea{
+.contacto textarea {
     width: 100%;
     border: 1px solid var(--contact-input-border);
     background-color: transparent;
@@ -121,22 +186,25 @@ textarea.ng-invalid {
     padding: 20px 10px;
     margin: 10px 0;
     outline: none;
-    
+    transition: border-color .2s, box-shadow .2s;
 }
 .contacto input[type="text"]::placeholder,
 .contacto textarea::placeholder {
     color: var(--text-placeholder-color);
     font-family: "Montserrat", monospace;
 }
-
 .contacto textarea {
     min-height: 150px;
     max-height: 150px;
 }
-
+.contacto input[type="text"]:hover,
+.contacto textarea:hover {
+    border-color: #FFB48A;
+}
 .contacto input[type="text"]:focus,
 .contacto textarea:focus {
-    border: 2px solid #FF8548;
+    border-color: #FF8548;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
 }
 .contacto button {
     width: 100%;
@@ -145,15 +213,17 @@ textarea.ng-invalid {
     border-radius: 50px;
     color: #fff;
     padding: 17px 20px;
-    transition: background-color .3s;
     font-weight: bold;
     margin-top: 20px;
     cursor: pointer;
     letter-spacing: 2px;
     margin-bottom: 40px;
+    transition: background-color .3s, transform .2s, box-shadow .2s;
 }
 .contacto button:hover {
     background-color: #e64911;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
 }
 
 @media screen and (max-width: 1200px) {
@@ -167,6 +237,10 @@ textarea.ng-invalid {
     }
     .contacto .contenedor .informacion {
         width: 100%;
+        border-radius: 15px 15px 0 0;
+    }
+    .contacto .informacion .decoracion {
+        display: none;
     }
     .contacto form {
         width: 90%;
@@ -174,7 +248,6 @@ textarea.ng-invalid {
         padding: 0 15px;
     }
 }
-
 @media screen and (max-width: 900px) {
     .contacto .contenedor .informacion h2 { font-size: 25px; }
     .contacto .informacion p { font-size: 17px; }
