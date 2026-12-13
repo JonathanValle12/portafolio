@@ -3,8 +3,8 @@
 
     <section id="inicio" class="presentacion">
         <div class="descripcion">
-            <span class="desarrollador01">{{ getTranslation('mainRole')}}</span>
-            <h1>{{ getTranslation('myName')}}
+            <span class="desarrollador01">{{ 'mainRole' | translate }}</span>
+            <h1>{{ 'myName' | translate }}
                 <span class="nombre-con-linea">Jonathan
                     <svg width="41%" height="20"
                         viewBox="0 0 200 8"
@@ -14,13 +14,13 @@
                     </svg>
                 </span>
             </h1>
-            <p>{{ getTranslation('description')}}</p>
+            <p>{{ 'description' | translate }}</p>
             <div class="botones">
-                <a href="#contacto"><i class="bi bi-envelope"></i> {{ getTranslation('buttonContact')}}</a>
-                <button (click)="downloadCV()" id="curriculum"><i class="bi bi-download"></i> {{ getTranslation('buttonCV')}}</button>
+                <a href="#contacto"><i class="bi bi-envelope"></i> {{ 'buttonContact' | translate }}</a>
+                <button (click)="downloadCV()" id="curriculum"><i class="bi bi-download"></i> {{ 'buttonCV' | translate }}</button>
             </div>
             <div class="text-line">
-                <span>{{ getTranslation('availableToWork')}}</span>
+                <span>{{ 'availableToWork' | translate }}</span>
               </div>
         </div>
         <div class="contenedor-imagen">
@@ -29,7 +29,7 @@
             <div class="line-right"></div>
             <div class="line-bottom"></div>
             <div class="box">
-                <div class="developerNameTag"><i class="bi bi-code"></i>{{ getTranslation('mainRole') }}</div>
+                <div class="developerNameTag"><i class="bi bi-code"></i>{{ 'mainRole' | translate }}</div>
             </div>
         </div>
     </section>
@@ -41,7 +41,7 @@
     </section>
 
     <section class="container-icons">
-        <a href="https://github.com/JonathanValle12" target="_blank" aria-label="Github de Jonathan"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/jonathan-valle-958118211/" target="_blank" aria-label="LinkedIn de Jonathan"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/JonathanValle12" target="_blank" rel="noopener noreferrer" aria-label="Github de Jonathan"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/jonathan-valle-958118211/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jonathan"><i class="bi bi-linkedin"></i></a>
     </section>
 </main>
