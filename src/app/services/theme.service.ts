@@ -1,32 +1,38 @@
 import { Injectable } from '@angular/core';
 
+export type Theme = 'light' | 'dark';
+
+const STORAGE_KEY = 'theme';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
-  private currentTheme: string = 'light'; // Inicialmente configurado en tema claro
+  private currentTheme: Theme = localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
 
-  setTheme(theme: string) {
-    this.currentTheme = theme;
-    this.loadThemeCSS(theme); // Cargar el CSS del tema cada vez que se cambie
+  get theme(): Theme {
+    return this.currentTheme;
   }
 
-  getCurrentTheme(): string {
-    return this.currentTheme; // Devuelve el tema actual
+  init(): void {
+    this.loadThemeCSS(this.currentTheme);
   }
 
-  private loadThemeCSS(theme: string) {
-    const themeLink = document.getElementById('theme-link');
-    if (themeLink) {
-      themeLink.setAttribute('href', `assets/css/theme-${theme}.css`); // Actualizar el enlace del tema
-    } else {
-      const head = document.getElementsByTagName('head')[0];
-      const newLink = document.createElement('link');
-      newLink.setAttribute('id', 'theme-link');
-      newLink.setAttribute('rel', 'stylesheet');
-      newLink.setAttribute('type', 'text/css');
-      newLink.setAttribute('href', `assets/css/theme-${theme}.css`);
-      head.appendChild(newLink);
+  toggle(): void {
+    this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+    localStorage.setItem(STORAGE_KEY, this.currentTheme);
+    this.loadThemeCSS(this.currentTheme);
+  }
+
+  // Cambia el archivo CSS del tema, creando el <link> la primera vez
+  private loadThemeCSS(theme: Theme): void {
+    let link = document.getElementById('theme-link') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.id = 'theme-link';
+      link.rel = 'stylesheet';
+      document.head.appendChild(link);
     }
+    link.href = `assets/css/theme-${theme}.css`;
   }
 }
