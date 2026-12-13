@@ -3,16 +3,16 @@
         <h2 class="titulo" [ngClass]="{'show-titulo': showMenu}"><span>JV</span>Jonathan Valle</h2>
         <section>
             <nav class="nav-container" [ngClass]="{'show-menu' : showMenu}">
-                <li><a href="javascript:void(0)" (click)="scrollToSection('inicio'); toggleMenu()" [class.active]="activeSection === 'inicio'">{{ getTranslation('home')}}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
-                <li><a href="javascript:void(0)" (click)="scrollToSection('sobre-mi'); toggleMenu()" [class.active]="activeSection === 'sobre-mi'">{{ getTranslation('aboutMe')}}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
-                <li><a href="javascript:void(0)" (click)="scrollToSection('proyectos'); toggleMenu()" [class.active]="activeSection === 'proyectos'">{{ getTranslation('projects')}}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
-                <li><a href="javascript:void(0)" (click)="scrollToSection('habilidades'); toggleMenu()" [class.active]="activeSection === 'habilidades'">{{ getTranslation('skills')}}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
-                <li><a href="javascript:void(0)" (click)="scrollToSection('contacto'); toggleMenu()" [class.active]="activeSection === 'contacto'">{{ getTranslation('contact')}}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
+                <li><a href="javascript:void(0)" (click)="scrollToSection('inicio')" [class.active]="activeSection === 'inicio'">{{ 'home' | translate }}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
+                <li><a href="javascript:void(0)" (click)="scrollToSection('sobre-mi')" [class.active]="activeSection === 'sobre-mi'">{{ 'aboutMe' | translate }}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
+                <li><a href="javascript:void(0)" (click)="scrollToSection('proyectos')" [class.active]="activeSection === 'proyectos'">{{ 'projects' | translate }}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
+                <li><a href="javascript:void(0)" (click)="scrollToSection('habilidades')" [class.active]="activeSection === 'habilidades'">{{ 'skills' | translate }}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
+                <li><a href="javascript:void(0)" (click)="scrollToSection('contacto')" [class.active]="activeSection === 'contacto'">{{ 'contact' | translate }}<i class="bi bi-arrow-right icono-derecha"></i></a></li>
             </nav>
         </section>
         <section>
             <div class="select-icon">
-                <i class="bi" [ngClass]="{ 'bi-moon': isLightTheme(), 'bi-sun': !isLightTheme() }" (click)="toggleTheme()"
+                <i class="bi" [ngClass]="{ 'bi-moon': isLightTheme, 'bi-sun': !isLightTheme }" (click)="toggleTheme()"
                     role="button">
                 </i>
                 <div class="language-selector">
