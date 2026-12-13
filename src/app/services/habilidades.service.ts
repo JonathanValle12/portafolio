@@ -1,17 +1,13 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { Habilidad } from '../models/habilidad';
+import habilidades from '../../assets/data/habilidades.json';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HabilidadesService {
-
-  private habilidadesURL = 'assets/data/habilidades.json';
-
-  constructor(private http: HttpClient) { }
- 
-  getHabilidades():Observable<any[]> {
-    return this.http.get<any>(this.habilidadesURL);
+  getHabilidades(): Observable<Habilidad[]> {
+    return of(habilidades as Habilidad[]);
   }
 }
