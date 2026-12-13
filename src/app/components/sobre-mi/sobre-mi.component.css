@@ -294,6 +294,7 @@
     margin: 20px 0;
 }
 .sobre-mi .bio-container h2 {
+    font-family: "Montserrat", sans-serif;
     font-weight: bold;
     font-size: 26px;
     color: var(--text-color);
@@ -366,6 +367,7 @@
     margin-right: 20px;
     color: #FF6B35;
     cursor: pointer;
+    text-decoration: none;
 }
 .sobre-mi .bio-container .botones i {
     margin-right: 10px;
