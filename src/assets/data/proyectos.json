@@ -1,19 +1,35 @@
 [
     {
+        "titulo_key": "evaluadorTecnico_title",
+        "imagen": "assets/img/proyectos/evaluador-tecnico.webp",
+        "descripcion_key": "evaluadorTecnico_description",
+        "github": "https://github.com/JonathanValle12/analizador-profesional",
+        "web_site": "https://analizador-profesional.vercel.app/",
+        "tecnologias": ["React", "TypeScript", "Tailwind"]
+    },
+    {
         "titulo_key": "apiExplorer_title", 
-        "imagen": "assets/img/proyectos/api_explorer.webp",
+        "imagen": "assets/img/proyectos/api-explorer.webp",
         "descripcion_key": "apiExplorer_description",
         "github": "https://github.com/JonathanValle12/api-explorer",
         "web_site": "https://api-explorer-plum-rho.vercel.app/",
         "tecnologias": ["NextJS", "TypeScript", "Tailwind"]
     },
+        {
+        "titulo_key": "clonNetflix_title", 
+        "imagen": "assets/img/proyectos/clon-netflix.webp",
+        "descripcion_key": "clonNetflix_description",
+        "github": "https://github.com/JonathanValle12/clon-netflix",
+        "web_site": "https://clon-netflix-nine.vercel.app/",
+        "tecnologias": ["NextJS", "TypeScript", "Zustand"]
+    },
     {
-        "titulo_key": "evaluadorTecnico_title",
-        "imagen": "assets/img/proyectos/Evaluador_tecnico.webp",
-        "descripcion_key": "evaluadorTecnico_description",
-        "github": "https://github.com/JonathanValle12/analizador-profesional",
-        "web_site": "https://analizador-profesional.vercel.app/",
-        "tecnologias": ["React", "TypeScript", "Tailwind"]
+        "titulo_key": "jsGames_title",
+        "imagen": "assets/img/proyectos/js-games.webp",
+        "descripcion_key": "jsGames_description",
+        "github": "https://github.com/JonathanValle12/JSGames",
+        "web_site": "https://js-games-one.vercel.app/",
+        "tecnologias": ["Astro", "Tailwind"]
     },
     {
         "titulo_key": "trello_title",
@@ -24,27 +40,11 @@
         "tecnologias": ["Angular", "Tailwind"]
     },
     {
-        "titulo_key": "clonSpotify_title",
-        "imagen": "assets/img/proyectos/clonSpotify.webp",
-        "descripcion_key": "clonSpotify_description",
-        "github": "https://github.com/JonathanValle12/clon_spotify.git",
-        "web_site": "https://clon-spotify-alpha.vercel.app/",
-        "tecnologias": ["React", "Css"]
-    },
-    {
         "titulo_key": "criptoClave_title",
-        "imagen": "assets/img/proyectos/CRIPTOclave.webp",
+        "imagen": "assets/img/proyectos/criptoclave.webp",
         "descripcion_key": "criptoClave_description",
         "github": "https://github.com/JonathanValle12/generador-clave.git",
         "web_site": "https://generador-clave.vercel.app/",
         "tecnologias": ["React", "Tailwind"]
-    },
-    {
-        "titulo_key": "jsGames_title",
-        "imagen": "assets/img/proyectos/JSGames.webp",
-        "descripcion_key": "jsGame_description",
-        "github": "https://github.com/JonathanValle12/JSGames",
-        "web_site": "https://js-games-one.vercel.app/",
-        "tecnologias": ["Astro", "Tailwind"]
     }
 ]
